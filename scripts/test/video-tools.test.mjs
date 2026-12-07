@@ -323,3 +323,28 @@ test('TypeScript includes video source and excludes snapshot, preview, work and 
   assert.ok(config.files.some(p => p.endsWith('/videos/sample/src/SampleVideo.tsx')));
   assert.ok(!config.files.some(p => /videos\/sample\/(render-input|output|preview|work)\//.test(p)));
 });
+
+test('macOS .DS_Store files are excluded from new snapshots and ignored when validating existing snapshots', t => {
+  const f = fixture(t);
+  write(path.join(f.root, 'videos/sample/.DS_Store'), 'finder-before');
+  write(path.join(f.root, 'videos/sample/src/.DS_Store'), 'finder-nested');
+  const input = prepareInput(f.root, f.id);
+  const manifest = validateInput(input.directory);
+  assert.ok(!manifest.files.some(entry => entry.path.endsWith('.DS_Store')));
+  write(path.join(f.root, 'videos/sample/.DS_Store'), 'finder-after');
+  write(path.join(f.root, 'videos/sample/generated/.DS_Store'), 'finder-generated');
+  assert.equal(discoverInput(f.root, f.id).manifest.packageFingerprint, input.packageFingerprint);
+  // Legacy snapshot that already recorded .DS_Store remains discoverable even if Finder edits or removes it.
+  const packedNoise = path.join(input.directory, 'videos/sample/.DS_Store');
+  write(packedNoise, 'legacy-finder-bytes');
+  const list = files(input.directory).filter(p => p !== 'render-input.json');
+  const updated = {
+    ...manifest,
+    packageFingerprint: payloadFingerprint(input.directory, list),
+    files: list.map(p => ({path: p, size: fs.statSync(path.join(input.directory, p)).size, sha256: fileHash(path.join(input.directory, p))})),
+  };
+  write(path.join(input.directory, 'render-input.json'), updated);
+  assert.equal(discoverInput(f.root, f.id).manifest.packageFingerprint, updated.packageFingerprint);
+  fs.rmSync(path.join(f.root, 'videos/sample/.DS_Store'));
+  assert.equal(discoverInput(f.root, f.id).manifest.packageFingerprint, updated.packageFingerprint);
+});

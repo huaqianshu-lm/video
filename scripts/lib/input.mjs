@@ -110,12 +110,14 @@ function isVideoInput(id, relative) {
   const rest = relative.slice(base.length);
   return !rest.includes('/') || ['src/', 'assets/', 'generated/'].some(prefix => rest.startsWith(prefix));
 }
+const isOsNoise = relative => path.posix.basename(relative) === '.DS_Store';
 function sourceFiles(root, id) {
   const base = `videos/${id}`, directory = inside(root, base);
   const rootFiles = fs.readdirSync(directory, {withFileTypes: true}).filter(x => !x.isDirectory()).map(x => `${base}/${x.name}`);
   const directories = [`${base}/src`, `${base}/assets`, `${base}/generated`, 'src/components', 'src/lib', 'src/scenes', 'styles', 'templates'];
   const configs = ['package.json', 'package-lock.json', 'tsconfig.json', 'remotion.config.ts'];
-  return rootFiles.concat(directories.flatMap(p => files(inside(root, p)).map(f => `${p}/${f}`)), configs.filter(p => fs.existsSync(inside(root, p)))).sort();
+  return rootFiles.concat(directories.flatMap(p => files(inside(root, p)).map(f => `${p}/${f}`)), configs.filter(p => fs.existsSync(inside(root, p))))
+    .filter(p => !isOsNoise(p)).sort();
 }
 export function prepareInput(root, id, options = {}) {
   slug(id); assertMutable(root, id);
@@ -189,11 +191,11 @@ export function discoverInput(root, id) {
   const manifest = validateInput(directory, {probe: false});
   if (manifest.videoSlug !== id) fail('当前输入包不属于本视频');
   const currentVideoFiles = sourceFiles(root, id).filter(p => p.startsWith(`videos/${id}/`) && p !== `videos/${id}/production-record.md`);
-  const packedVideoFiles = manifest.files.map(f => f.path).filter(p => p.startsWith(`videos/${id}/`) && p !== `videos/${id}/production-record.md`).sort();
+  const packedVideoFiles = manifest.files.map(f => f.path).filter(p => p.startsWith(`videos/${id}/`) && p !== `videos/${id}/production-record.md` && !isOsNoise(p)).sort();
   if (JSON.stringify(currentVideoFiles) !== JSON.stringify(packedVideoFiles)) fail('输入包与当前视频文件清单不一致，请重新准备');
   for (const file of manifest.files.filter(f => f.path.startsWith(`${manifest.payload.sourceDirectory}/`) || f.path.startsWith(`${manifest.payload.remotionDirectory}/`))) {
-    // Approval notes do not change rendered content and are finalized after delivery.
-    if (file.path === `videos/${id}/production-record.md`) continue;
+    // Approval notes and macOS Finder metadata do not change rendered content.
+    if (file.path === `videos/${id}/production-record.md` || isOsNoise(file.path)) continue;
     if (!fs.existsSync(inside(root, file.path)) || fileHash(inside(root, file.path)) !== file.sha256) fail(`输入包与当前视频不一致，请重新准备：${file.path}`);
   }
   return {directory, manifest};

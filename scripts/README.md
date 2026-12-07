@@ -21,6 +21,12 @@
 示例中的 `<...>` 均须替换为实际值，`<series-id|none>` 表示填入系列标识或 `none`；不将尖括号或竖线原样输入终端。路径或名称含空格时使用引号。
 
 ```bash
+# 检索全部 references/techniques/、正式视觉模板、共享原语与导演方法（离线零依赖）。
+node scripts/ref-search.mjs "<表达意图或关键词>" --top 5
+node scripts/ref-search.mjs --category <category> --top 10
+node scripts/ref-search.mjs --kind <all|technique|template|primitive|guide> "<关键词>"
+node scripts/ref-search.mjs --list-categories
+
 # 显示真实系列和封面状态，用户选择后再 select。
 node scripts/video-series.mjs list
 node scripts/video-series.mjs select <slug> <series-id|none>
@@ -73,7 +79,7 @@ node scripts/video-render.mjs inspect <run-directory>
 
 入口仅从本次参数及本视频 src 目录确定，不搜索其他目录或继承任务记录。`direct-current.json` 只选择当前包；发现包时核对本视频源文件清单及字节是否仍匹配，production-record.md 的确认收尾不作为播放输入变化。需要避免歧义时显式传参。
 
-配置至少提供实际 `width`、`height`、`fps`；使用默认时长计算时，还须满足 [VideoConfig](../src/lib/videoTypes.ts) 与 [时长计算函数](../src/lib/timing.ts) 的接口，由 `scenes` 的时长及可选音频／字幕结束时间确定正文时长。正式制作使用真实 Timeline 的时间，不使用估算口播时长。指定时长函数时，也须让返回帧数与当前真实 Timeline 和组件播放范围一致。
+配置至少提供实际 `width`、`height`、`fps`；使用默认时长计算时，还须满足 [VideoConfig](../src/lib/videoTypes.ts) 与 [时长计算函数](../src/lib/timing.ts) 的接口，由 `scenes` 的时长及可选音频／字幕结束时间确定正文时长。正式制作使用真实 Timeline 的时间，不使用估算口播时长。指定时长函数时，也须让返回帧数与当前真实 Timeline 和组件播放范围一致；`--duration-export` 不会继承历史包参数，采用 `contentDuration` 等自定义时长导出（不含 `videoConfig.scenes`）的视频在返修重打时须每次显式传参，并在生成 `src/RenderInputRoot.tsx` 后运行 `npx remotion compositions src/RenderInputRoot.tsx --public-dir <session-public>` 验证入口可正常加载。
 
 统一入口在正文帧数之外加一次封面帧数，正文配置不重复声明 `series.coverSrc`；衔接规则见[系列与封面说明](../docs/AGENT-SERIES-COVER.md)。
 
@@ -81,7 +87,7 @@ node scripts/video-render.mjs inspect <run-directory>
 
 本地 `check` 校验输入包，检查 FFmpeg 9／ffprobe、libx264／AAC、amix 及其 normalize 能力、浏览器与 compositor 文件和可用空间。它不实际加载组件或启动浏览器，不核对运行时 Composition 规格，也不执行渲染；通过预检不代表组件可运行或成片合格。
 
-当前本地 `render` 固定要求 **1920×1080／30fps**，在实际加载 Composition 后核对，其他规格会失败。这是执行器当前支持范围；质量规范中的其他画幅或帧率口径不代表本工具已支持。
+本地 `render` 按实际加载的 Composition 尺寸输出，要求宽高为正偶数像素且帧率为 **30fps**；尺寸不合规或帧率不符时会失败。输出保持视频声明的画幅，不会自动缩放。
 
 渲染使用 Node 绝对路径的 FFmpeg 包装器；任务统一放 `videos/<slug>/output/<task>/`，内含 `workspace/`、`render.log`、`run.json`、`composition.json`、`result.json` 及 `<slug>.mp4`。预览、渲染授权、结果核对及恢复按[渲染交付规范](../docs/RENDER-DELIVERY-BASELINE.md)执行。
 
@@ -91,9 +97,10 @@ node scripts/video-render.mjs inspect <run-directory>
 |---|---|
 | `VIDEO_LOCAL_FFMPEG` | FFmpeg 可执行文件路径；未设置则从 `PATH` 查找 |
 | `VIDEO_LOCAL_FFPROBE` | ffprobe 可执行文件路径；未设置则从 `PATH` 查找 |
-| `VIDEO_LOCAL_BROWSER` | 显式指定浏览器可执行文件；未设置则使用 Remotion 已安装且版本匹配的 headless-shell |
+| `VIDEO_LOCAL_BROWSER` | 显式指定浏览器可执行文件；未设置则使用 Remotion 已安装且版本匹配的 headless-shell。显式指定时按完整 Chrome 使用新版 headless 参数 |
+| `VIDEO_LOCAL_HEADLESS` | 设为 `false` 时用有界面模式启动浏览器；未设置时保持 headless 模式 |
 
-本地渲染入口兼容对应的 `HARNESS_LOCAL_FFMPEG`、`HARNESS_LOCAL_FFPROBE`、`HARNESS_LOCAL_BROWSER`，新变量优先。显式路径使用实际绝对路径；FFmpeg／ffprobe 显式路径无效时不回退 `PATH`。执行器目前支持 macOS／Linux，要求至少 2 GiB 可用空间；脚本不自动安装或升级环境，浏览器可执行文件检查不代表已实际启动成功。
+本地渲染入口兼容对应的 `HARNESS_LOCAL_FFMPEG`、`HARNESS_LOCAL_FFPROBE`、`HARNESS_LOCAL_BROWSER`，新变量优先。显式路径使用实际绝对路径；FFmpeg／ffprobe 显式路径无效时不回退 `PATH`。执行器目前支持 macOS／Linux，要求至少 2 GiB 可用空间；脚本不自动安装或升级环境，浏览器可执行文件检查不代表已实际启动成功。`VIDEO_LOCAL_HEADLESS=false` 可改为本机有界面渲染；启动的独立浏览器窗口会在任务结束时关闭，未设置时保持无界面模式。
 
 未指定浏览器时，预检核对 Remotion 缓存中的 headless-shell 是否为匹配版本；显式设置 `VIDEO_LOCAL_BROWSER` 时只核对文件可执行性，不验证浏览器版本匹配或实际兼容性。
 
@@ -101,7 +108,7 @@ node scripts/video-render.mjs inspect <run-directory>
 
 ## TTS 配置与结果
 
-Agent 按 [TTS 环境文档](../docs/TTS-SETUP.md) 核对环境、外发授权及恢复条件后调用上述命令；声音与输入规则见 [制作规范第 10 章及 8.6](../docs/VIDEO-PRODUCTION-RULES.md)。
+Agent 按 [TTS 环境文档](../docs/TTS-SETUP.md) 核对环境、外发授权及恢复条件后调用上述命令。
 
 | 环境变量 | 用途 | 兼容别名 |
 |---|---|---|
@@ -134,7 +141,7 @@ node scripts/video-tts.mjs generate <slug> \
   --provider-json '{"provider":"bailian","voice":"<voice-id>"}'
 ```
 
-未填写字段由解析器补齐；声音要求按制作规范执行。百炼凭据仅在运行环境提供，配置方式见 TTS 环境文档。
+未填写字段由解析器补齐。服务、语速与百炼凭据的配置见 [TTS 环境文档](../docs/TTS-SETUP.md#服务选择与外发授权)。
 
 generate 检查口播指纹，并在复制结果前复核口播及 TTS Script 未变；变化时保留缓存，停止复制。validate 对已有生成目录检查 Scene／Segment 映射、音频原文与文件、真实音轨和时长、字幕覆盖及 Cue 顺序／范围、Timeline 起止与总时长；完整 SRT／VTT 只检查存在且非空，不逐条核对。它不验证实际发音、词级证据绑定或分镜锚点；相关检查入口见 TTS 环境文档。
 

@@ -15,7 +15,7 @@ export function renderEnvironment(root, environment = process.env) {
 export async function decodeOutput(output, runtime, composition) {
   const probe = JSON.parse(execFileSync(runtime.ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', output], {encoding: 'utf8', timeout: 30000}));
   const video = probe.streams.find(x => x.codec_type === 'video'), audio = probe.streams.find(x => x.codec_type === 'audio');
-  if (video?.codec_name !== 'h264' || video.width !== 1920 || video.height !== 1080 || video.r_frame_rate !== '30/1'
+  if (video?.codec_name !== 'h264' || video.width !== composition.width || video.height !== composition.height || video.r_frame_rate !== '30/1'
     || Number(video.nb_frames) !== composition.durationInFrames || audio?.codec_name !== 'aac' || !Number.isFinite(Number(audio.duration))
     || Math.abs(Number(audio.duration) - composition.durationInFrames / 30) > 0.1) fail('输出规格、帧数或音轨与 Composition 不一致');
   await new Promise((resolve, reject) => {
@@ -23,7 +23,7 @@ export async function decodeOutput(output, runtime, composition) {
     child.once('error', reject); child.once('exit', code => code === 0 ? resolve() : reject(new Error('整片解码失败')));
   });
   return {path: output, size: fs.statSync(output).size, sha256: fileHash(output), frames: composition.durationInFrames,
-    width: 1920, height: 1080, fps: 30, videoCodec: 'h264', audioCodec: 'aac', verified: true, probe};
+    width: composition.width, height: composition.height, fps: 30, videoCodec: 'h264', audioCodec: 'aac', verified: true, probe};
 }
 export async function renderVideo(root, directory, {environment = process.env} = {}) {
   const manifest = validateInput(directory), id = manifest.videoSlug;
@@ -33,8 +33,11 @@ export async function renderVideo(root, directory, {environment = process.env} =
   const workspace = path.join(runDirectory, 'workspace'), output = path.join(runDirectory, `${id}.mp4`);
   fs.mkdirSync(runDirectory, {recursive: true}); fs.mkdirSync(path.dirname(output), {recursive: true});
   const log = path.join(runDirectory, 'render.log'), started = Date.now();
+  const browserHeadless = environment.VIDEO_LOCAL_HEADLESS !== 'false';
+  const browserExecutableOverride = environment.VIDEO_LOCAL_BROWSER ?? environment.HARNESS_LOCAL_BROWSER;
+  const chromeMode = browserExecutableOverride ? 'chrome-for-testing' : 'headless-shell';
   const record = {videoSlug: id, inputDirectory: directory, inputFingerprint: manifest.packageFingerprint,
-    compositionId: manifest.compositionId, pid: process.pid, startedAt: new Date().toISOString(), output, log, runtime};
+    compositionId: manifest.compositionId, pid: process.pid, startedAt: new Date().toISOString(), output, log, runtime, browserHeadless, chromeMode};
   write(path.join(runDirectory, 'run.json'), record);
   try {
     installInput(directory, workspace, {root});
@@ -54,9 +57,12 @@ export async function renderVideo(root, directory, {environment = process.env} =
     let browser;
     try {
       assertMutable(root, id);
-      browser = await openBrowser('chrome', {browserExecutable: runtime.browserExecutable, chromeMode: 'headless-shell'});
+      browser = await openBrowser('chrome', {browserExecutable: runtime.browserExecutable, chromiumOptions: {headless: browserHeadless}, chromeMode});
       const composition = await selectComposition({serveUrl, id: manifest.compositionId, puppeteerInstance: browser, binariesDirectory: binaries});
-      if (composition.width !== 1920 || composition.height !== 1080 || composition.fps !== 30) fail('Composition 必须为 1920×1080／30fps');
+      if (!Number.isInteger(composition.width) || !Number.isInteger(composition.height)
+        || composition.width < 2 || composition.height < 2 || composition.width % 2 || composition.height % 2 || composition.fps !== 30) {
+        fail('Composition 必须使用正偶数像素画幅及 30fps');
+      }
       write(path.join(runDirectory, 'composition.json'), composition);
       let lastProgress = 0;
       await renderMedia({serveUrl, composition, puppeteerInstance: browser, outputLocation: output, binariesDirectory: binaries,
