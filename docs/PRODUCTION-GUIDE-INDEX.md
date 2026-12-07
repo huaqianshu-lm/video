@@ -23,13 +23,13 @@
 
 | 当前工作 | 操作指引 | 主要内容 |
 |---|---|---|
-| 策划、纯口播与分镜 | [video-production/SKILL.md](../.claude/skills/video-production/SKILL.md) | 第 1～5 步：策划、设计准备、联合收敛、独立审查及用户分镜确认后的交接。 |
+| 原文、分镜与纯口播 | [video-production/SKILL.md](../.claude/skills/video-production/SKILL.md) | 第 1～4 步涵盖原文与封面、同步设计分镜与口播、口播审核和用户确认后的交接。 |
 | TTS、字幕与真实时间轴 | [narrated-video-tts/SKILL.md](../.claude/skills/narrated-video-tts/SKILL.md) | 第 1～5 步：输入核对、派生、实际服务与授权核对、生成及产物交接。 |
 | React／Remotion 实现、观看试听与返修 | [visual-prototype-remotion/SKILL.md](../.claude/skills/visual-prototype-remotion/SKILL.md) | 第 1～6 步：实现、加载正式预览、检查、返修及用户画面确认。 |
 | 输入包、预览与渲染交付 | [video-render/SKILL.md](../.claude/skills/video-render/SKILL.md) | 仅准备预览时看第 1 步；正式交付看第 2～4 步，涵盖执行、恢复及收尾。 |
 
 ## 需要查规则或判断问题归属
 
-流程确认、设计质量、分镜格式、系列封面规则，以及 references／styles／templates 的职责与使用环节，统一查[制作文档地图](VIDEO-PRODUCTION-DOCUMENT-MAP.md)。
+流程确认、分镜格式、系列封面规则及各环节的交接，统一查[制作文档地图](VIDEO-PRODUCTION-DOCUMENT-MAP.md)。
 
 工具当前缺口、已知问题及尚未实测的范围，查 [ROADMAP](../ROADMAP.md) 的「进行中」「阻塞与待承接资料」。
