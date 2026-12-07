@@ -27,7 +27,7 @@ import {exampleContent} from './example';
 | `exit` | 拉回与收起 |
 | `fadeOut` | 画面淡出 |
 
-组件读取实际fps，不读取Timeline；调用方按真实时间依据转换本地秒数，关联规则见[分镜关联与时间映射规则](../../../docs/STORYBOARD-PRODUCTION-CONTRACT.md)。
+组件读取实际fps，不读取Timeline；调用方按真实时间依据转换本地秒数，关联规则见[真实时间映射](../../../.claude/skills/visual-prototype-remotion/SKILL.md#真实时间映射)。
 
 示例 Composition ID：`CodeWalkthroughExample`，1920×1080、30fps、198帧／6.6秒。时长由使用方设置，不由组件固定。本模板不修改共享 Root 或注册具体生产视频。
 

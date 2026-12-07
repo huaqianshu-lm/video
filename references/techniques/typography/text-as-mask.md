@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/opening/text-as-mask.md)、[TextAsMask.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/opening/text-as-mask/TextAsMask.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/text-as-mask.mp4)，另核对 [Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) 与 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡、main代码、当前媒体各自作为证据，不混称同版运行验证。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、165帧、5.5秒，无音轨；查看16帧并复算接管阈值。未正常速度完整观看、运行上游或实现原创镜头。案例参数不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、165帧、5.5秒，无音轨；查看16帧并复算接管阈值。未正常速度完整观看、运行上游或实现原创镜头。
 
 ## １．先定词与世界之间的内容关系
 

@@ -11,7 +11,7 @@
 | [Look.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)／[Brand.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx) | 沙色调色板、舞台光、阴影、暗角和品牌文本 | 不把上游品牌身份迁作原创产品 |
 | [官方样片](https://vincentwei1021.github.io/video-shotcraft/media/voice-waveform-live.mp4) | 1920×1080、30fps、172帧、约5.73秒；查看16张精确帧 | 文件无音轨，未正常速度完整观看；不能认证人声同步或动效手感 |
 
-原卡标注参考出处为Raycast Teams的19.5—26.0秒，本轮没有取得并观看那段原宣传片。当前能核对的是Shotcraft重设计的样片与实现，不能将暖白排版、转写气泡或以下具体参数归为对原宣传片的直接观察。案例值用于解释机制，项目参数仍以 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md) 为准。
+原卡标注参考出处为Raycast Teams的19.5—26.0秒，本轮没有取得并观看那段原宣传片。当前能核对的是Shotcraft重设计的样片与实现，不能将暖白排版、转写气泡或以下具体参数归为对原宣传片的直接观察。
 
 ## １．先分开三种经常被混用的“波形”
 

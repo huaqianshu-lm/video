@@ -12,7 +12,7 @@
 | [Look.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)／[Polish.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) | 色彩角色、确定性浮尘、缓动和颗粒 | 视觉工具机制；不表示真实体积散射或物理材质 |
 | [审美判例](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/aesthetic-rules.md)／[序列设计](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/sequences/promo-energy-arc.md) | 主体聚焦、纹理清晰度、阅读机位与动静分配 | 不将宣传片固定段位、次数及比例引入教程 |
 
-官方文件为 1920×1080、30fps、172 帧，约 5.73 秒，无音轨。已对照指定关键帧；未正常速度完整观看、未运行上游工程、未完成原创镜头实现。原卡的声音属于配声建议，不是本样片实际听感。制作默认值查 [质量规则 8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+官方文件为 1920×1080、30fps、172 帧，约 5.73 秒，无音轨。已对照指定关键帧；未正常速度完整观看、未运行上游工程、未完成原创镜头实现。原卡的声音属于配声建议，不是本样片实际听感。
 
 ## １．决定主角的依据，不是任意挑一张卡
 

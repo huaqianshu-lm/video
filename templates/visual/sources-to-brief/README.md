@@ -29,7 +29,7 @@ import {exampleContent} from './example';
 | `seal`、`sealExit` | 完成标记出现及消失 |
 | `exit` | 结果退场 |
 
-组件读取当前fps，不读取Timeline；调用方负责从真实时间依据换算本地秒数，关联规则见[分镜关联与时间映射规则](../../../docs/STORYBOARD-PRODUCTION-CONTRACT.md)。`timing`控制阶段起点，内部动作时长及错峰间隔位于`artwork.ts`，需要改变节奏时一并核对。
+组件读取当前fps，不读取Timeline；调用方负责从真实时间依据换算本地秒数，关联规则见[真实时间映射](../../../.claude/skills/visual-prototype-remotion/SKILL.md#真实时间映射)。`timing`控制阶段起点，内部动作时长及错峰间隔位于`artwork.ts`，需要改变节奏时一并核对。
 
 示例Composition ID：`SourcesToBriefExample`。1920×1080、30fps、222帧／7.4秒。时长属于示例，组件不固定生产时长，也不注册共享Root。组件外层按容器大小缩放，保持16:9构图，避免固定SVG尺寸裁切。
 

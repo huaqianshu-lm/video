@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/opening/letterspace-materialize.md)、[LetterspaceMaterialize.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/letterspace-materialize.mp4)、[缓动与视觉工具](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)。固定原卡与main实现分开核对，不宣称代码和媒体已同版运行。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、105帧、3.5秒，无音轨；查看16张精确帧。未正常速度完整观看、运行上游或实现原创镜头；未取得原卡提到的Superhuman原片。参数仅解释案例，实际制作遵循 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、105帧、3.5秒，无音轨；查看16张精确帧。未正常速度完整观看、运行上游或实现原创镜头；未取得原卡提到的Superhuman原片。
 
 ## １．适用角色：短题字需要静谧，不承担整段解释
 

@@ -20,7 +20,7 @@
 
 ## 输入与时间
 
-组件接收`events`和`content`，从本地帧0建立画面。组件本身不读取Timeline；调用方负责从当前视频的真实时间依据解析事件，并转换为所在Composition／Sequence的本地帧。时间来源及关联规则见[分镜关联与时间映射规则](../../../docs/STORYBOARD-PRODUCTION-CONTRACT.md)。
+组件接收`events`和`content`，从本地帧0建立画面。组件本身不读取Timeline；调用方负责从当前视频的真实时间依据解析事件，并转换为所在Composition／Sequence的本地帧。时间来源及关联规则见[真实时间映射](../../../.claude/skills/visual-prototype-remotion/SKILL.md#真实时间映射)。
 
 | 事件 | 可见变化 |
 | --- | --- |

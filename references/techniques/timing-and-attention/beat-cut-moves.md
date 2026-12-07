@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/rhythm/beat-cut-moves.md)、[PaparazziFlash.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/beat-cut-moves/PaparazziFlash.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/paparazzi-flash.mp4)，另核对 [Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)、[Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)、[Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。当前固定原卡只列连闪定格这一式，历史加速剪辑文件不冒作当前已观察变体。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、140帧、约4.67秒，无音轨；查看16帧。未正常速度完整观看、试听或运行上游／原创镜头。固定卡与main实现、媒体分别核对，不宣称同版执行。案例参数不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、140帧、约4.67秒，无音轨；查看16帧。未正常速度完整观看、试听或运行上游／原创镜头。固定卡与main实现、媒体分别核对，不宣称同版执行。
 
 ## １．先明确切串最终让观众读什么
 

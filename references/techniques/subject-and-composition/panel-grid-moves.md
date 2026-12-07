@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/rhythm/panel-grid-moves.md)、[ComicPanelSplit.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/comic-panel-split.mp4)，另核对 [Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)、[Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx) 和 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡只列当前漫画分格一式，历史网格文件不混称本轮已观看变体。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、156帧、5.2秒，无音轨，查看16帧。未正常速度完整观看、试听、运行上游或实现原创镜头；固定卡与main代码／媒体不冒称同版执行。案例数值不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、156帧、5.2秒，无音轨，查看16帧。未正常速度完整观看、试听、运行上游或实现原创镜头；固定卡与main代码／媒体不冒称同版执行。
 
 ## １．先为每格安排一个独立观察任务
 

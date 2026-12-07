@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/opening/icon-field-colorize.md)、[IconFieldColorize.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/opening/icon-field-colorize/IconFieldColorize.tsx)、[官方演示](https://vincentwei1021.github.io/video-shotcraft/media/icon-field-colorize.mp4)。另读 [Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)、[Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。原卡已与固定清单核对，main实现与媒体不冒称同版执行。
 
-下文区分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、170帧、约5.67秒，无音轨；实际查看16帧。未正常速度完整观看、运行上游、取得Bear原片或实现原创镜头。参数只说明案例，生产默认查 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+下文区分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、170帧、约5.67秒，无音轨；实际查看16帧。未正常速度完整观看、运行上游、取得Bear原片或实现原创镜头。
 
 ## １．先判断图标场承担什么
 

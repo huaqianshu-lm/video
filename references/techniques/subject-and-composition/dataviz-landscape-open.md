@@ -4,7 +4,7 @@
 
 来源：[原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/opening/dataviz-landscape-open.md)、[当前实现](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/opening/dataviz-landscape-open/DatavizLandscapeOpen.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/dataviz-landscape-open.mp4)。固定清单原卡已核对；当前main代码与媒体分别研究，不宣称三者已经同版运行验证。视觉工具另见 [Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx) 与 [Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)。
 
-本文区分**原卡给定、源码可见、抽帧可见、制作推导**。样片为1920×1080、30fps、180帧、6秒，无音轨；实际查看16帧，未正常速度完整观看、运行上游或实现原创镜头。参数解释案例，不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文区分**原卡给定、源码可见、抽帧可见、制作推导**。样片为1920×1080、30fps、180帧、6秒，无音轨；实际查看16帧，未正常速度完整观看、运行上游或实现原创镜头。
 
 ## １．镜头职责与使用边界
 

@@ -10,7 +10,7 @@
 | [Look.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)／[Polish.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) | porcelain 色彩、背景舞台、字体、缓动与弹簧 | 相关机制在连续研究中已读；不引入上游组件或统一数值规范 |
 | [Brand.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx) | demo 对品牌标志与色卡的引用位置 | 本轮只查到调用及传入参数，未读取其内部实现；不据此推断标志材质、厚度或光照模型 |
 
-官方文件为 1920×1080、30fps、172 帧，约 5.73 秒，无音轨。已查看九张精确状态帧；未正常速度完整观看、未运行上游工程、未制作原创镜头。下文声音为设计建议，不是样片听感。生产默认参数仍查 [质量规则 8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+官方文件为 1920×1080、30fps、172 帧，约 5.73 秒，无音轨。已查看九张精确状态帧；未正常速度完整观看、未运行上游工程、未制作原创镜头。下文声音为设计建议，不是样片听感。
 
 ## １．先区分出现、填写与改变
 

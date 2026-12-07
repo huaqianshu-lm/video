@@ -10,7 +10,7 @@
 | [Fixtures.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Fixtures.tsx) | 同一 FakeDashboard、色彩及界面载体 | 占位界面与确定性示意数据，不是真实产品效果证据；本轮查到组件定义与几何说明，后续展开读取未成功，不推测未读部分 |
 | [Polish.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) | 缓动、中心差分速度、方向模糊、软影与颗粒 | 相关实现已读，不引入上游工具依赖 |
 
-官方文件为 1920×1080、30fps、150 帧、5 秒，无音轨。已查看九个精确状态帧；未正常速度完整观看、未运行上游工程、未制作本文原创镜头。声音内容均为建议，不是听感结论。制作默认值查 [质量规则 8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+官方文件为 1920×1080、30fps、150 帧、5 秒，无音轨。已查看九个精确状态帧；未正常速度完整观看、未运行上游工程、未制作本文原创镜头。声音内容均为建议，不是听感结论。
 
 ## １．先确定这项比较是否成立
 

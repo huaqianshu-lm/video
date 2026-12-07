@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/opening/fracture.md)、[Fracture.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/opening/fracture/Fracture.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/fracture.mp4)。另核对 [Motion](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Motion.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) 和 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡与main实现分别核对，不宣称代码和媒体已同版运行。
 
-本文标明**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、156帧、5.2秒，无音轨；实际查看16帧。未正常速度完整观看、运行上游或实现原创镜头。案例参数不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文标明**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、156帧、5.2秒，无音轨；实际查看16帧。未正常速度完整观看、运行上游或实现原创镜头。
 
 ## １．适用关系与禁用条件
 

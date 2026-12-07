@@ -4,10 +4,10 @@
 
 ## 使用顺序
 
-1. 先根据当前内容、用户确认的分镜和 [设计参考](../references/README.md) 设计画面。
+1. 根据当前内容和用户确认的分镜选择适用的实现。
 2. 再查看本索引，判断是否存在表达任务、对象关系和适用条件均匹配的模板。
 3. 匹配时按当前视频内容和真实 Timeline 改造；没有匹配项时，由 Agent 编写所需 React／Remotion 实现。
-4. 改造后的实际画面与声音按 [质量规范第 12 章](../docs/VIDEO-PRODUCTION-RULES.md#12-gate-3-实际观看与试听) 检查，交用户观看、试听并确认。
+4. 改造后的实际画面与声音按 [观看、试听与画面确认](../docs/DIRECT-VIDEO-PRODUCTION.md#观看试听与画面确认) 检查，交用户观看、试听并确认。
 
 模板不自动生成分镜，不决定视觉方案，不限制 Agent 可用的对象、组件或动作。
 
@@ -63,4 +63,4 @@ templates/visual/<template-id>/
   example.tsx
 ```
 
-分镜数据格式查 [Schema 与合法示例](../docs/STORYBOARD-PRODUCTION-CONTRACT.md)，设计方法与案例查 [参考索引](../references/README.md)。
+分镜数据格式查 [Schema](../contracts/video-production/current/storyboard.schema.json)和[合法示例](../contracts/video-production/current/examples/storyboard.json)，设计方法与案例查 [参考索引](../references/README.md)。

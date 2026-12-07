@@ -26,7 +26,7 @@ import {exampleContent} from './example';
 | `paperExit` | 文档退场 |
 | `pointExit` | 要点依次退场 |
 
-省略`timing`时使用`artwork.ts`导出的`defaultTiming`，即示例时序。组件读取运行时fps，但不读取Timeline；生产应用由调用方将真实时间依据转换为本地秒数，关联规则见[分镜关联与时间映射规则](../../../docs/STORYBOARD-PRODUCTION-CONTRACT.md)。
+省略`timing`时使用`artwork.ts`导出的`defaultTiming`，即示例时序。组件读取运行时fps，但不读取Timeline；生产应用由调用方将真实时间依据转换为本地秒数，关联规则见[真实时间映射](../../../.claude/skills/visual-prototype-remotion/SKILL.md#真实时间映射)。
 
 `timing`只控制阶段起点，阶段内部的动画时长及错峰间隔写在`artwork.ts`中。例如每项以自身起点为零：高亮从0秒开始，连线从0.16秒开始并于0.68秒完成，结论从0.48秒进入，说明从0.8秒进入。结论进入与连线绘制有重叠。调整锚点后仍需核对内部动作及阅读空间；需要改变节奏时一并修改对应实现。
 

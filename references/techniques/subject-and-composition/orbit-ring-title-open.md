@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/opening/orbit-ring-title-open.md)、[OrbitRingTitleOpen.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/opening/orbit-ring-title-open/OrbitRingTitleOpen.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/orbit-ring-title-open.mp4)。另核对 [Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)、[Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡与main实现、媒体各自作为证据，不冒称同版执行验证。
 
-下文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、150帧、5秒，无音轨；查看16帧，另做椭圆卡框几何复算。未正常速度完整观看、运行上游或实现原创镜头。案例数值不是生产默认，见 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+下文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、150帧、5秒，无音轨；查看16帧，另做椭圆卡框几何复算。未正常速度完整观看、运行上游或实现原创镜头。
 
 ## １．使用角色与内容容量
 

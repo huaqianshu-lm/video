@@ -13,7 +13,7 @@
 | [Polish.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) | 缓动曲线、字体回退、两层软影 | 样片的具体美术实现，不是本项目统一参数 |
 | [审美判例](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/aesthetic-rules.md)／[连续段落](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/sequences/promo-energy-arc.md) | 阅读机位、主体聚焦、动作与阅读交替 | 学习设计理由，不采用上游宣传片流程、固定占比及强制手法 |
 
-样片为 1920×1080、30fps、150 帧，文件中没有音轨。已查看精确帧号的关键状态及回弹极值帧；未正常速度完整观看，未执行上游工程，未制作本文原创应用。声音仅为设计建议，不能称为样片听感。制作默认值仍以 [质量规则 8.6](../../../docs/VIDEO-PRODUCTION-RULES.md) 为准。
+样片为 1920×1080、30fps、150 帧，文件中没有音轨。已查看精确帧号的关键状态及回弹极值帧；未正常速度完整观看，未执行上游工程，未制作本文原创应用。声音仅为设计建议，不能称为样片听感。
 
 ## １．先判断是不是一个参数问题
 

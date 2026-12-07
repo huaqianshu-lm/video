@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/outro/outro-group-photo-launch.md)、[OutroGroupPhotoLaunch.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx)、[官方演示](https://vincentwei1021.github.io/video-shotcraft/media/outro-group-photo-launch.mp4)。另核对 [PageCam2D](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/PageCam2D.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)、[布局数据](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_textures/live-layout.json) 和 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡已核验，main实现与媒体不冒称同版执行。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、145帧、约4.83秒，无音轨；查看16帧。未正常速度完整观看、运行上游、审核纹理原页面业务或实现原创镜头；未观看模板整片。参数解释案例，不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、145帧、约4.83秒，无音轨；查看16帧。未正常速度完整观看、运行上游、审核纹理原页面业务或实现原创镜头；未观看模板整片。
 
 ## １．先选有内容身份的代表，而非把所有素材搬回
 

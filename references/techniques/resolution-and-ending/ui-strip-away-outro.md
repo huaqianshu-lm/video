@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/outro/ui-strip-away-outro.md)、[UiStripAwayOutro.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/outro/ui-strip-away-outro/UiStripAwayOutro.tsx)、[官方演示](https://vincentwei1021.github.io/video-shotcraft/media/ui-strip-away-outro.mp4)。另核对 [Fixtures](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Fixtures.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) 与 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡已核验，main实现与媒体分别研究，不宣称同版执行。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、144帧、4.8秒，无音轨，查看16帧。未正常速度完整观看、运行上游、取得Framer原片或实现原创镜头。参数解释案例，不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、144帧、4.8秒，无音轨，查看16帧。未正常速度完整观看、运行上游、取得Framer原片或实现原创镜头。
 
 ## １．先判断什么能退，什么必须留下
 

@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/outro/ui-to-brand-morph.md)。A见 [IconFlipBloomLogo.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/outro/ui-to-brand-morph/IconFlipBloomLogo.tsx)、[官方A样片](https://vincentwei1021.github.io/video-shotcraft/media/icon-flip-bloom.mp4)；B见 [InputMorphsIntoLogo.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/outro/ui-to-brand-morph/InputMorphsIntoLogo.tsx)、[官方B样片](https://vincentwei1021.github.io/video-shotcraft/media/input-morph-assemble.mp4)。另核对 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)、[Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) 与 [Fixtures](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Fixtures.tsx)。固定卡已核验，main实现与媒体不冒称同版执行。
 
-以下分**原卡给定、源码可见、抽帧可见、制作推导**。两片均1920×1080、30fps，无音轨；A130帧约4.33秒，B168帧5.6秒，各查看16帧。未正常速度完整观看、运行上游、取得原卡所述Perplexity／Slack原片或实现原创镜头。案例参数不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+以下分**原卡给定、源码可见、抽帧可见、制作推导**。两片均1920×1080、30fps，无音轨；A130帧约4.33秒，B168帧5.6秒，各查看16帧。未正常速度完整观看、运行上游、取得原卡所述Perplexity／Slack原片或实现原创镜头。
 
 ## １．两式选型：隐藏交换与持续变形不是一回事
 

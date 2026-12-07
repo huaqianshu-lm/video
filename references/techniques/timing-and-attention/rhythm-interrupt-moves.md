@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/rhythm/rhythm-interrupt-moves.md)、[JumpCutPunchIn.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/jump-cut-punch-in.mp4)。另核对 [Fixtures](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Fixtures.tsx) 与 [Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)。固定卡只列当前跳切式，历史黑帧闪切文件不混称本轮已观看变体。
 
-下文区分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、135帧、4.5秒，无音轨；查看16帧并检查末49张的解码哈希。未正常速度完整观看、试听、运行上游或制作原创镜头。固定卡与main代码／媒体各自作为证据，不冒称同版执行。案例数值不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+下文区分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、135帧、4.5秒，无音轨；查看16帧并检查末49张的解码哈希。未正常速度完整观看、试听、运行上游或制作原创镜头。固定卡与main代码／媒体各自作为证据，不冒称同版执行。
 
 ## １．先设计每一档为什么存在
 

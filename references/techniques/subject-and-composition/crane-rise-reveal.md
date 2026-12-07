@@ -11,7 +11,7 @@
 | [Look.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)／[Brand.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx) | 瓷白配色、背景光、状态弹簧和实际品牌组件 | 不迁用上游品牌名、标志或业务数据 |
 | [官方样片](https://vincentwei1021.github.io/video-shotcraft/media/crane-rise-reveal.mp4) | 1920×1080、30fps、165帧、5.5秒；查看16张精确帧，另放大复核8帧 | 无音轨；未正常速度完整观看，不能认证运动手感与声音 |
 
-以下参数用于解释当前演示，不是项目默认值；实际制作查 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。本篇未运行上游React或制作原创镜头，抽帧与几何复算不能替代实际播放、中文实排和成片验收。
+以下参数用于解释当前演示，不是项目默认值。本篇未运行上游React或制作原创镜头，抽帧与几何复算不能替代实际播放、中文实排和成片验收。
 
 ## １．先选“局部到整体”要讲的关系
 

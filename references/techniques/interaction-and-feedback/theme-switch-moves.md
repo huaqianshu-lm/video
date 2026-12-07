@@ -13,7 +13,7 @@
 | [Polish.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx)／[Look.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx) | 实际调用的缓动、字体、颗粒、暗角、弹簧与颜色透明度 | 工具函数存在不代表所有效果都被本镜采用 |
 | [Brand.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx) | 两主题中的标志明暗适配，固定琥珀识别部分 | 不迁入原品牌作为原创产品身份 |
 
-两片均1920×1080、30fps，无音轨；A为140帧、约4.67秒，B为156帧、5.2秒。本轮查看A的12张与B的16张精确帧，具体见第７节。没有正常速度完整观看、试听、运行上游React或实现原创镜头。以下时间／坐标复算不替代这些验证；案例值不是生产默认值，项目参数以 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md) 为准。
+两片均1920×1080、30fps，无音轨；A为140帧、约4.67秒，B为156帧、5.2秒。本轮查看A的12张与B的16张精确帧，具体见第７节。没有正常速度完整观看、试听、运行上游React或实现原创镜头。以下时间／坐标复算不替代这些验证。
 
 ## １．先确定镜头要证明什么，再选扫线还是涟漪
 

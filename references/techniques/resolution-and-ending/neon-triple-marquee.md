@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/outro/neon-triple-marquee.md)、[NeonTripleMarquee.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/outro/neon-triple-marquee/NeonTripleMarquee.tsx)、[官方演示](https://vincentwei1021.github.io/video-shotcraft/media/neon-triple-marquee.mp4)，另读 [Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) 与 [Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)。固定卡已核验，main代码、当前媒体各自作为证据，不宣称同版执行。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、150帧、5秒，无音轨，查看16帧。未正常速度完整观看、运行上游、取得原卡提到的ClickUp原片或实现原创镜头。案例数值不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、150帧、5秒，无音轨，查看16帧。未正常速度完整观看、运行上游、取得原卡提到的ClickUp原片或实现原创镜头。
 
 ## １．先确认三词是不是观众已经知道的东西
 

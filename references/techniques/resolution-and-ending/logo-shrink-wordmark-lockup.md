@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/outro/logo-shrink-wordmark-lockup.md)、[LogoShrinkWordmarkLockup.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/logo-shrink-wordmark-lockup.mp4)。另核对 [Motion](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Motion.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) 与 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡已核验，main实现、媒体分别研究，不宣称同版运行。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、132帧、4.4秒，无音轨；查看16帧。未正常速度完整观看、运行上游、核验品牌手册或制作原创镜头。案例数值不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、132帧、4.4秒，无音轨；查看16帧。未正常速度完整观看、运行上游、核验品牌手册或制作原创镜头。
 
 ## １．适用角色：最后认清是谁，不再展开新论点
 

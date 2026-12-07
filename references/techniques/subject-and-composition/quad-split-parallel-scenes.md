@@ -4,7 +4,7 @@
 
 来源：[固定原卡](https://github.com/Vincentwei1021/video-shotcraft/blob/5a2e98daade313c4f376120f38427eb19a108e8c/references/shots/rhythm/quad-split-parallel-scenes.md)、[QuadSplitParallelScenes.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/quad-split-parallel-scenes/QuadSplitParallelScenes.tsx)、[官方样片](https://vincentwei1021.github.io/video-shotcraft/media/quad-split-parallel-scenes.mp4)，另核对 [Look](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Look.tsx)、[Polish](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) 和 [Brand](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Brand.tsx)。固定卡已核验，main代码与媒体分别研究，不宣称同版执行。
 
-本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、90帧、3秒，无音轨，查看16帧。未正常速度完整观看、运行上游、执行实际审批／渲染／发布或实现原创镜头。案例参数不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md)。
+本文分**原卡给定、源码可见、抽帧可见、制作推导**。样片1920×1080、30fps、90帧、3秒，无音轨，查看16帧。未正常速度完整观看、运行上游、执行实际审批／渲染／发布或实现原创镜头。
 
 ## １．先分清四格是比较、并行还是流水线
 

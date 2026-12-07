@@ -11,7 +11,7 @@
 | [PageCam2D.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/PageCam2D.tsx) | 二维取景变换、缓动和是否进入透视分支 | 此demo没有旋转或透视键，实际走二维分支 |
 | [Polish.tsx](https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/_fixtures/Polish.tsx) | velocity与SpeedBlur的实际计算 | 只用于解释速度模糊，不据此宣称物理运动模糊或真实摄影 |
 
-样片为1920×1080、30fps、73帧，约2.43秒，无音轨。已查看第0、10、31、42、46、52、58、64、72帧，另放大核对第46帧。未正常速度完整观看、未运行上游、未制作原创镜头；声音仅讨论设计建议。案例数值不替代 [质量规则8.6](../../../docs/VIDEO-PRODUCTION-RULES.md) 的生产默认值。
+样片为1920×1080、30fps、73帧，约2.43秒，无音轨。已查看第0、10、31、42、46、52、58、64、72帧，另放大核对第46帧。未正常速度完整观看、未运行上游、未制作原创镜头；声音仅讨论设计建议。
 
 ## １．先决定筛选究竟解释什么
 
