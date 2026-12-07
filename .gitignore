@@ -44,3 +44,4 @@ notes/
 *.local
 *.local.*
 doc/
+.tmp/

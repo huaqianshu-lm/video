@@ -1,6 +1,6 @@
 # Remotion AI 视频制作
 
-用 AI Agent 将原始资料制作成带口播、字幕和动画的教程视频。项目提供制作规范、四份阶段 Skill、视觉设计参考、可改造模板，以及 TTS、预览和渲染工具；Agent 负责策划、设计、编写 React／Remotion 和检查，用户确认分镜、观看试听画面并验收成片。
+用 AI Agent 将原始资料制作成带口播、字幕和动画的教程视频。项目提供制作规范、四份阶段 Skill、视觉设计参考、可改造模板，以及 TTS、预览和渲染工具；Agent 负责设计分镜和口播、编写 React／Remotion 和检查，用户确认分镜、观看试听画面并验收成片。
 
 ## 环境准备与安装
 
@@ -39,7 +39,7 @@ git clone https://github.com/huaqianshu-lm/tts.git /absolute/path/to/tts
 
 下面以视频标识 `my-first-video` 为例。可以换成自己的英文标识，后续目录和命令始终使用同一个标识。文件编写、工具调用和结果检查通常由 Agent 完成，用户在确认位置作决定；下面的命令便于了解和手动复现。
 
-### 1．放入源资料，让 Agent 开始策划
+### 1．放入源资料，开始设计分镜和口播
 
 在项目根目录执行：
 
@@ -49,19 +49,17 @@ mkdir -p videos/my-first-video
 
 将文章、课程材料或整理后的内容保存到 `videos/my-first-video/source.md`，然后在项目目录中打开 Agent，给出类似指令：
 
-> 为 my-first-video 制作一条口播教程，源资料在 videos/my-first-video/source.md，目标观众是……，希望观众学会……。先读取 CLAUDE.md、ROADMAP.md 和 docs/DIRECT-VIDEO-PRODUCTION.md，按 .claude/skills/video-production/SKILL.md 开始。完成口播审核、独立设计审查和修订后，把分镜交给我确认。
+> 为 my-first-video 制作一条口播教程，源资料在 videos/my-first-video/source.md，目标观众是……，希望观众学会……。先读取 CLAUDE.md、ROADMAP.md 和 docs/DIRECT-VIDEO-PRODUCTION.md，按 .claude/skills/video-production/SKILL.md 开始。完成口播审核后，把分镜交给我确认。
 
 不同 Agent 的 Skill 加载方式不同；如果不能自动识别项目 Skill，直接让它读取对应 `SKILL.md` 并按内容执行。项目规则以 [CLAUDE.md](CLAUDE.md) 为准；其中提及的作者本机全局规则不随仓库分发，其他使用者需采用自己环境的全局规则。
 
-Agent 会建立本条 `production-record.md`，形成内容分析、叙事策划、纯口播和 Scene → Shot → Event 分镜。系列和封面由 Agent 列出实际可选项，用户选择已有系列、不使用系列或准备新系列；空仓库没有系列时不需要先复制作者的资料。
+Agent 会建立本条 `production-record.md`，依据原文逐幕同步设计 Scene → Shot → Event 分镜与纯口播。系列和封面由 Agent 列出实际可选项，用户选择已有系列、不使用系列或准备新系列；空仓库没有系列时不需要先复制作者的资料。
 
 ### 2．确认分镜
 
-Agent 联合收敛口播和分镜，审核口播并完成独立设计审查与修订，再提交同一 `videos/my-first-video/storyboard.md` 供用户确认，口播作为对照资料；`storyboard.json` 保存同一设计的结构化数据。返修修改原文件并保持两者一致，只更新受影响下游。
+Agent 完成口播与唯一结构化分镜 `videos/my-first-video/storyboard.json`（不再生成文字版 `storyboard.md`），经 Agent 口播审核与分镜红牌自审后，默认选取 3 个代表场景生成 `videos/my-first-video/preview/storyboard-sketch.html`（可按需跳过），随同版已审核口播与 `storyboard.json` 一并交用户确认。返修原位修改 `storyboard.json` 并同步更新 HTML 预览，只更新受影响下游。
 
-用户明确确认后才进入配音。分镜设计时按表达问题选择 [视觉参考](references/README.md)，需要统一配色和材质时选择风格；设计成立后再查 [模板](templates/README.md)，由 Agent 选择、改造或编写实现。
-
-先确定核心知识由画面展示什么过程、关系或差异，再联合安排口播。选读参考后，将借用机制、当前内容的改造和预期作用写入相关镜头；提交前先不依赖口播审查画面含义，再对照台词。参考的选用、实现和实际效果验证分别判断，具体标准见[分镜质量规范](docs/STORYBOARD-EXECUTION-QUALITY.md)。
+用户明确确认后才进入配音。Agent 根据本条内容设计分镜。
 
 ### 3．配置并生成配音、字幕和真实时间轴
 
@@ -96,8 +94,6 @@ node scripts/video-tts.mjs validate my-first-video
 
 这些文件由 Agent 根据当前内容编写，打包命令不会替你生成画面。使用不同文件名或导出名时，修改下一步对应参数；特殊时长导出等参数见 [工具说明](scripts/README.md)。
 
-先实现能检验核心表达及交接的连续段落，使用第 5 步的输入包与预览方式正常速度检查完整动作和阅读，修正后再展开依赖同一设计的其余实现。第 4～5 步可往返，不新增人工确认；局部预演不能代替整片观看。
-
 ### 5．准备输入包并预览
 
 在组件、配置和音频就绪后，让 Agent 准备当前视频的独立快照：
@@ -117,9 +113,9 @@ node scripts/video-input.mjs validate <input-directory>
 npm run preview -- my-first-video
 ```
 
-按终端提示打开 Studio，选择本条 Composition 查看。克隆后尚无视频输入包时，预览不会自动生成一条视频；必须先完成前面的内容、音频和当前待预演段落的可加载实现。
+按终端提示打开 Studio，选择本条 Composition 查看。克隆后需先准备本条内容、音频和可加载的实现，再准备预览输入包。
 
-Agent 先对核心片段作无声核对，再结合口播完整观看、正常速度试听，核查参考方法是否解决了对应问题；发现问题按机制检查全片同类表达。修正并满足[实际观看与提交条件](docs/VIDEO-PRODUCTION-RULES.md#12-gate-3-实际观看与试听)后，再由用户观看、试听并确认画面。必要检查未完成时保留未验结论，机器检查通过不能替代。实现返修后重新准备输入包并预览当前版本；打开或更新前核对已有 Studio，避免覆盖正在使用的入口。
+Agent 完整观看、正常速度试听，修正并满足[实际观看与提交条件](docs/DIRECT-VIDEO-PRODUCTION.md#观看试听与画面确认)后，再由用户观看、试听并确认画面。必要检查未完成时保留未验结论，机器检查通过不能替代。实现返修后重新准备输入包并预览当前版本；打开或更新前核对已有 Studio，避免覆盖正在使用的入口。
 
 ### 6．渲染并验收 MP4
 
@@ -149,7 +145,7 @@ MP4 输出在 `videos/my-first-video/output/<task>/my-first-video.mp4`，独立�
 | 找不到可预览视频 | 是否已编写组件、生成音频并成功 prepare；源资料或分镜本身不能直接播放。 |
 | 输入打包提示组件不唯一或缺少配置 | 组件路径、导出名、配置文件和参数是否与实际代码一致。 |
 | 本地渲染预检失败 | 按报错检查 FFmpeg 版本、ffprobe、编码能力、浏览器和空间；先解决预检问题。 |
-| 结构检查通过，但声音或画面不合格 | 对照实际口播、分镜与实现，回到 [文档地图](docs/VIDEO-PRODUCTION-DOCUMENT-MAP.md) 查内容、设计、风格或实现的责任位置。 |
+| 结构检查通过，但声音或画面不合格 | 对照实际口播、分镜与实现，回到 [文档地图](docs/VIDEO-PRODUCTION-DOCUMENT-MAP.md) 查问题最早出现的环节。 |
 
 修改工具时，可按影响范围执行 `npm run check:tools`；修改 TypeScript 时执行 `npm run check`。更完整的定向检查见 [工具说明](scripts/README.md#检查)。机器检查不代表实际观看或试听通过。
 
@@ -159,8 +155,8 @@ MP4 输出在 `videos/my-first-video/output/<task>/my-first-video.mp4`，独立�
 
 | 目录 | 作用与入口 |
 | --- | --- |
-| `docs/` | 流程、内容与设计原则、质量标准、分镜关联、TTS 和交付规范，见 [文档地图及框架图](docs/VIDEO-PRODUCTION-DOCUMENT-MAP.md)。 |
-| `.claude/skills/` | Agent 的 [策划与分镜](.claude/skills/video-production/SKILL.md)、[TTS](.claude/skills/narrated-video-tts/SKILL.md)、[实现与检查](.claude/skills/visual-prototype-remotion/SKILL.md)、[输入包与交付](.claude/skills/video-render/SKILL.md) 操作指引。 |
+| `docs/` | 流程、内容与设计原则、质量标准、TTS 和交付规范，见 [文档地图及框架图](docs/VIDEO-PRODUCTION-DOCUMENT-MAP.md)。 |
+| `.claude/skills/` | Agent 的 [分镜与口播](.claude/skills/video-production/SKILL.md)、[TTS](.claude/skills/narrated-video-tts/SKILL.md)、[实现与检查](.claude/skills/visual-prototype-remotion/SKILL.md)、[输入包与交付](.claude/skills/video-render/SKILL.md) 操作指引。 |
 | `references/` | 分镜、实现和返修时选用的 [设计方法与案例](references/README.md)。 |
 | `styles/` | 可选的 [current](styles/current/STYLE.md) 与 [codex](styles/codex/STYLE.md) 配色和材质参考。 |
 | `templates/` | 设计成立后按需改造的原创实现，适用条件和验证范围见 [模板索引](templates/README.md)。 |
